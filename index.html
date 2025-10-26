@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quiz 50 câu - Thông hiểu về Vitamin</title>
+<style>
+  :root{
+    --bg:#f6fbff; --card:#fff; --accent:#0b74de;
+    --ok:#e6f8ed; --ok-border:#2e7d32;
+    --bad:#fff3f3; --bad-border:#c62828;
+    --muted:#999;
+  }
+  body{
+    font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:var(--bg); color:#111; margin:0; padding:20px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .logo{width:56px;height:56px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+  h1{margin:0;font-size:1.4rem}
+  p.lead{margin:0;color:#444}
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+  button.secondary{background:#eaf3ff;color:var(--accent);border:1px solid #cfe6ff}
+  .score{font-weight:700;padding:8px 12px;border-radius:8px;background:#fff;display:inline-block}
+  .card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(10,20,40,0.06);margin-bottom:18px}
+  .q{margin-bottom:12px;padding:12px;border-radius:8px;border:1px solid transparent; background:#fff}
+  .q h3{margin:0 0 8px 0;font-size:1rem}
+  .opts{display:grid;gap:6px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+  label.opt:hover{background:#f6fbff}
+  input[type="radio"]{transform:scale(1.02);margin-top:3px}
+  .answer{margin-top:8px;font-size:0.95rem;color:#222;display:none}
+  .explain{margin-top:8px;padding:10px;border-radius:6px;background:#fbfbfb;color:#222;display:none;border-left:4px solid #ccc}
+  .correct{background:var(--ok);border-left:4px solid var(--ok-border)}
+  .incorrect{background:var(--bad);border-left:4px solid var(--bad-border)}
+  .showExplain{display:block}
+  #resultBox{margin-top:12px;padding:12px;border-radius:8px;background:#fff}
+  footer{margin-top:18px;color:#666;font-size:0.9rem;text-align:center}
+  @media (max-width:720px){body{padding:12px}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">💊</div>
+    <div>
+      <h1>Quiz: 50 câu - Thông hiểu về Vitamin</h1>
+      <p class="lead">Mỗi câu có 4 lựa chọn — chọn 1 đáp án rồi nhấn "Nộp bài".</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="controls">
+      <button id="checkTop" type="button">Nộp bài (Chấm điểm)</button>
+      <button id="resetTop" type="button" class="secondary">Làm lại</button>
+      <div id="scoreBox" class="score" style="display:none"></div>
+    </div>
+
+    <form id="quizForm" autocomplete="off">
+      <!-- QUESTIONS 1-50 -->
+      <!-- For brevity and correctness each question includes data-answer and explain -->
+      <div class="q" data-answer="B" id="q1">
+        <h3>1. Vitamin A cần thiết cho quá trình nào sau đây?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="A"> A. Tổng hợp hemoglobin</label>
+          <label class="opt"><input type="radio" name="q1" value="B"> B. Tạo rhodopsin giúp cảm thụ ánh sáng yếu</label>
+          <label class="opt"><input type="radio" name="q1" value="C"> C. Dự trữ canxi</label>
+          <label class="opt"><input type="radio" name="q1" value="D"> D. Tổng hợp collagen</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Vitamin A (retinal) là thành phần của rhodopsin; thiếu gây quáng gà và khô giác mạc.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q2">
+        <h3>2. Vitamin D ảnh hưởng đến xương chủ yếu bằng cách nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="A"> A. Tăng tổng hợp collagen</label>
+          <label class="opt"><input type="radio" name="q2" value="B"> B. Tăng hấp thu canxi và phosphat ở ruột</label>
+          <label class="opt"><input type="radio" name="q2" value="C"> C. Ức chế hormon cận giáp</label>
+          <label class="opt"><input type="radio" name="q2" value="D"> D. Kích thích tạo hồng cầu</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Vitamin D tăng biểu hiện protein vận chuyển canxi → tăng hấp thu canxi/phosphat, cần cho khoáng hóa xương.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q3">
+        <h3>3. Cơ chế vitamin C giúp lành vết thương chủ yếu là gì?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="A"> A. Cofactor cho hydroxyl hóa proline/lysine trong collagen</label>
+          <label class="opt"><input type="radio" name="q3" value="B"> B. Kích thích đông máu</label>
+          <label class="opt"><input type="radio" name="q3" value="C"> C. Tăng hấp thu vitamin D</label>
+          <label class="opt"><input type="radio" name="q3" value="D"> D. Kích thích tủy xương</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Vitamin C cần cho prolyl/lysyl hydroxylase, giữ cấu trúc và bền vững collagen.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q4">
+        <h3>4. Vì sao vitamin tan trong dầu dễ tích tụ và có nguy cơ độc khi dùng quá liều?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="A"> A. Bài tiết nhanh qua nước tiểu</label>
+          <label class="opt"><input type="radio" name="q4" value="B"> B. Được lưu trữ trong mô mỡ và gan</label>
+          <label class="opt"><input type="radio" name="q4" value="C"> C. Không được hấp thu</label>
+          <label class="opt"><input type="radio" name="q4" value="D"> D. Thải qua mồ hôi</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">A,D,E,K tan trong lipid và tích tụ trong mô mỡ/gan → nguy cơ độc nếu dùng liều cao kéo dài.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q5">
+        <h3>5. 7-dehydrocholesterol ở da là tiền chất của vitamin nào dưới tác dụng tia UVB?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="A"> A. Vitamin A</label>
+          <label class="opt"><input type="radio" name="q5" value="B"> B. Vitamin E</label>
+          <label class="opt"><input type="radio" name="q5" value="C"> C. Vitamin D3 (cholecalciferol)</label>
+          <label class="opt"><input type="radio" name="q5" value="D"> D. Vitamin K</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Tia UVB chuyển 7-dehydrocholesterol thành cholecalciferol (vitamin D3) tại da.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q6">
+        <h3>6. Thiếu thiamin (B1) thường gây hội chứng nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q6" value="A"> A. Beriberi (rối loạn chuyển hóa carbohydrate)</label>
+          <label class="opt"><input type="radio" name="q6" value="B"> B. Scorbut</label>
+          <label class="opt"><input type="radio" name="q6" value="C"> C. Pellagra</label>
+          <label class="opt"><input type="radio" name="q6" value="D"> D. Còi xương</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Thiamin pyrophosphate (TPP) là cofactor cho pyruvate dehydrogenase; thiếu → beri-beri.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q7">
+        <h3>7. Riboflavin (B2) là tiền chất cho coenzym nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="A"> A. FMN và FAD</label>
+          <label class="opt"><input type="radio" name="q7" value="B"> B. NAD⁺/NADP⁺</label>
+          <label class="opt"><input type="radio" name="q7" value="C"> C. CoA</label>
+          <label class="opt"><input type="radio" name="q7" value="D"> D. Biotin</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Riboflavin chuyển thành FMN, FAD tham gia phản ứng oxy hóa–khử trong trao đổi chất.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q8">
+        <h3>8. Vitamin B6 (PLP) tham gia phản ứng nào chính?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="A"> A. Transaminase (chuyển amin)</label>
+          <label class="opt"><input type="radio" name="q8" value="B"> B. Tổng hợp vitamin D</label>
+          <label class="opt"><input type="radio" name="q8" value="C"> C. Tổng hợp hemoglobin trực tiếp</label>
+          <label class="opt"><input type="radio" name="q8" value="D"> D. Tổng hợp DNA</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">PLP là cofactor cho transaminase, decarboxylase — ảnh hưởng đến chuyển hóa amino acid và thần kinh.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q9">
+        <h3>9. Thiếu vitamin B12 thường gây biểu hiện nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q9" value="A"> A. Thiếu máu thiếu sắt</label>
+          <label class="opt"><input type="radio" name="q9" value="B"> B. Thiếu máu megaloblast và tổn thương thần kinh</label>
+          <label class="opt"><input type="radio" name="q9" value="C"> C. Còi xương</label>
+          <label class="opt"><input type="radio" name="q9" value="D"> D. Scorbut</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">B12 cần cho tổng hợp DNA và chuyển nhóm methyl; thiếu → thiếu máu to và tổn thương thần kinh.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q10">
+        <h3>10. Folate và B12 cùng cần cho quá trình?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q10" value="A"> A. Tổng hợp thymidine (DNA)</label>
+          <label class="opt"><input type="radio" name="q10" value="B"> B. Tổng hợp collagen</label>
+          <label class="opt"><input type="radio" name="q10" value="C"> C. Tổng hợp hemoglobin</label>
+          <label class="opt"><input type="radio" name="q10" value="D"> D. Hấp thu sắt</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Cả hai cần cho chuyển hóa 1C, phục hồi THF để tạo thymidine; thiếu gây thiếu máu megaloblast.</div>
+      </div>
+
+      <!-- 11-20 -->
+      <div class="q" data-answer="A" id="q11">
+        <h3>11. Vitamin C giúp hấp thu sắt bằng cách?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q11" value="A"> A. Khử Fe³⁺ thành Fe²⁺</label>
+          <label class="opt"><input type="radio" name="q11" value="B"> B. Chuyển Fe²⁺ thành Fe³⁺</label>
+          <label class="opt"><input type="radio" name="q11" value="C"> C. Tạo phức Fe không tan</label>
+          <label class="opt"><input type="radio" name="q11" value="D"> D. Không ảnh hưởng</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Vitamin C khử Fe³⁺ → Fe²⁺, dạng dễ hấp thu hơn qua biểu mô ruột.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q12">
+        <h3>12. Nguyên nhân hay gặp dẫn tới thiếu vitamin K?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q12" value="A"> A. Kháng sinh dùng kéo dài làm giảm VKruột</label>
+          <label class="opt"><input type="radio" name="q12" value="B"> B. Thiếu ánh sáng</label>
+          <label class="opt"><input type="radio" name="q12" value="C"> C. Thiếu sắt</label>
+          <label class="opt"><input type="radio" name="q12" value="D"> D. Thiếu vitamin C</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Vi khuẩn đường ruột tổng hợp vitamin K; kháng sinh phổ rộng có thể làm giảm nguồn này.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q13">
+        <h3>13. Biotin (B7) là cofactor cho enzyme loại nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q13" value="A"> A. Dehydrogenase</label>
+          <label class="opt"><input type="radio" name="q13" value="B"> B. Kinase</label>
+          <label class="opt"><input type="radio" name="q13" value="C"> C. Carboxylase</label>
+          <label class="opt"><input type="radio" name="q13" value="D"> D. Transaminase</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Biotin là cofactor cho carboxylase (ví dụ acetyl-CoA carboxylase) trong tổng hợp acid béo.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q14">
+        <h3>14. Pellagra do thiếu niacin có 3 triệu chứng nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q14" value="A"> A. Dermatitis, Diarrhea, Dementia</label>
+          <label class="opt"><input type="radio" name="q14" value="B"> B. Beriberi</label>
+          <label class="opt"><input type="radio" name="q14" value="C"> C. Scorbut</label>
+          <label class="opt"><input type="radio" name="q14" value="D"> D. Rickets</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Pellagra: viêm da, tiêu chảy, sa sút trí tuệ (3D) do thiếu niacin.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q15">
+        <h3>15. Vì sao ăn nhiều trứng sống có thể gây thiếu biotin?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q15" value="A"> A. Avidin trong lòng trắng gắn chặt biotin</label>
+          <label class="opt"><input type="radio" name="q15" value="B"> B. Trứng không chứa biotin</label>
+          <label class="opt"><input type="radio" name="q15" value="C"> C. Trứng phá hủy biotin</label>
+          <label class="opt"><input type="radio" name="q15" value="D"> D. Không liên quan</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Avidin gắn mạnh với biotin khi trứng sống, ngăn cản hấp thu nếu ăn lượng lớn.</div>
+      </div>
+
+      <!-- 16-30 -->
+      <div class="q" data-answer="A" id="q16">
+        <h3>16. Vai trò chính của vitamin E là gì?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q16" value="A"> A. Chống oxy hóa, bảo vệ màng tế bào</label>
+          <label class="opt"><input type="radio" name="q16" value="B"> B. Tham gia đông máu</label>
+          <label class="opt"><input type="radio" name="q16" value="C"> C. Tổng hợp collagen</label>
+          <label class="opt"><input type="radio" name="q16" value="D"> D. Hấp thu canxi</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Vitamin E (tocopherol) là chất chống oxy hóa bảo vệ lipid màng tế bào khỏi peroxid hóa.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q17">
+        <h3>17. Thiếu vitamin K ảnh hưởng đến yếu tố đông máu nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q17" value="A"> A. Factor V</label>
+          <label class="opt"><input type="radio" name="q17" value="B"> B. Factor I</label>
+          <label class="opt"><input type="radio" name="q17" value="C"> C. II, VII, IX, X</label>
+          <label class="opt"><input type="radio" name="q17" value="D"> D. Factor VIII</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Vitamin K cần cho carboxyl hóa các yếu tố II, VII, IX, X để hoạt động đông máu.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q18">
+        <h3>18. Vitamin B5 (pantothenic) là thành phần của?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q18" value="A"> A. Coenzyme A (CoA)</label>
+          <label class="opt"><input type="radio" name="q18" value="B"> B. NAD</label>
+          <label class="opt"><input type="radio" name="q18" value="C"> C. FAD</label>
+          <label class="opt"><input type="radio" name="q18" value="D"> D. Biotin</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Acid pantothenic là thành phần cấu trúc của CoA, trung tâm trong chuyển hóa năng lượng.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q19">
+        <h3>19. Niacin có thể tổng hợp từ acid amin nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q19" value="A"> A. Glycine</label>
+          <label class="opt"><input type="radio" name="q19" value="B"> B. Tryptophan</label>
+          <label class="opt"><input type="radio" name="q19" value="C"> C. Lysine</label>
+          <label class="opt"><input type="radio" name="q19" value="D"> D. Arginine</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Tryptophan có thể chuyển thành niacin (vitamin B3) trong cơ thể.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q20">
+        <h3>20. Nguyên nhân thường gặp khiến thiếu B12 dù ăn đủ?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q20" value="A"> A. Thiếu folate</label>
+          <label class="opt"><input type="radio" name="q20" value="B"> B. Thiếu Intrinsic Factor (viêm teo dạ dày)</label>
+          <label class="opt"><input type="radio" name="q20" value="C"> C. Thiếu vitamin D</label>
+          <label class="opt"><input type="radio" name="q20" value="D"> D. Thiếu sắt</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Thiếu yếu tố nội tại làm giảm hấp thu B12 ở hồi tràng → thiếu máu ác tính.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q21">
+        <h3>21. Vai trò chính của folate là?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q21" value="A"> A. Truyền nhóm 1-carbon cho tổng hợp DNA</label>
+          <label class="opt"><input type="radio" name="q21" value="B"> B. Chống oxy hóa</label>
+          <label class="opt"><input type="radio" name="q21" value="C"> C. Tổng hợp collagen</label>
+          <label class="opt"><input type="radio" name="q21" value="D"> D. Hấp thu canxi</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Folate (THF) chuyển đơn vị carbon trong tổng hợp purin và thymidylate phục vụ sao chép DNA.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q22">
+        <h3>22. Bổ sung folate trong thai kỳ giúp phòng ngừa?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q22" value="A"> A. Tiền sản giật</label>
+          <label class="opt"><input type="radio" name="q22" value="B"> B. Thiếu sắt</label>
+          <label class="opt"><input type="radio" name="q22" value="C"> C. Dị tật ống thần kinh</label>
+          <label class="opt"><input type="radio" name="q22" value="D"> D. Tiểu đường thai kỳ</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Folate cần cho phát triển phôi sớm; thiếu → tăng nguy cơ spina bifida và vô sọ.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q23">
+        <h3>23. Yếu tố nào dễ phá hủy vitamin C trong thực phẩm?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q23" value="A"> A. Bảo quản lạnh</label>
+          <label class="opt"><input type="radio" name="q23" value="B"> B. Nhiệt độ cao và ánh sáng</label>
+          <label class="opt"><input type="radio" name="q23" value="C"> C. Môi trường acid</label>
+          <label class="opt"><input type="radio" name="q23" value="D"> D. Hút chân không</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Vitamin C rất dễ bị oxy hóa khi nấu ở nhiệt cao hoặc để thực phẩm lâu dưới ánh sáng.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q24">
+        <h3>24. Biểu hiện thiếu B2 (riboflavin) thường thấy là?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q24" value="A"> A. Rụng tóc</label>
+          <label class="opt"><input type="radio" name="q24" value="B"> B. Viêm lợi</label>
+          <label class="opt"><input type="radio" name="q24" value="C"> C. Nứt môi, viêm mép, lưỡi đỏ</label>
+          <label class="opt"><input type="radio" name="q24" value="D"> D. Phù nề</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Thiếu riboflavin gây tổn thương niêm mạc miệng: nứt môi, lưỡi đỏ, viêm mép.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q25">
+        <h3>25. Vitamin nào hạn chế oxy hóa LDL?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q25" value="A"> A. Vitamin E</label>
+          <label class="opt"><input type="radio" name="q25" value="B"> B. Vitamin K</label>
+          <label class="opt"><input type="radio" name="q25" value="C"> C. Vitamin C</label>
+          <label class="opt"><input type="radio" name="q25" value="D"> D. Folate</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Vitamin E bảo vệ LDL khỏi oxy hóa — yếu tố góp phần giảm xơ vữa.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q26">
+        <h3>26. Tại sao suy tụy dẫn đến thiếu vitamin tan trong dầu?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q26" value="A"> A. Tăng tiết mật</label>
+          <label class="opt"><input type="radio" name="q26" value="B"> B. Giảm hấp thu protein</label>
+          <label class="opt"><input type="radio" name="q26" value="C"> C. Giảm tiết lipase → kém tiêu hóa mỡ</label>
+          <label class="opt"><input type="radio" name="q26" value="D"> D. Tăng bài tiết vitamin</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Tụy tiết lipase giúp tiêu hóa mỡ; giảm men tụy → kém hấp thu lipid và vitamin A,D,E,K.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q27">
+        <h3>27. Quá liều vitamin A kéo dài gây triệu chứng nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q27" value="A"> A. Quáng gà</label>
+          <label class="opt"><input type="radio" name="q27" value="B"> B. Tăng áp lực nội sọ, bong da</label>
+          <label class="opt"><input type="radio" name="q27" value="C"> C. Loãng xương</label>
+          <label class="opt"><input type="radio" name="q27" value="D"> D. Phù nề</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Dư retinol tích tụ ở gan gây đau đầu, tăng áp nội sọ, khô da, bong tróc biểu mô.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q28">
+        <h3>28. Tam chứng viêm da - tiêu chảy - sa sút trí tuệ gợi ý thiếu vitamin nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q28" value="A"> A. Niacin (B3)</label>
+          <label class="opt"><input type="radio" name="q28" value="B"> B. Vitamin C</label>
+          <label class="opt"><input type="radio" name="q28" value="C"> C. Vitamin B2</label>
+          <label class="opt"><input type="radio" name="q28" value="D"> D. Vitamin K</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Pellagra do thiếu niacin có 3D: dermatitis, diarrhea, dementia.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q29">
+        <h3>29. Vitamin nào dễ mất khi bảo quản rau quả lâu?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q29" value="A"> A. Vitamin E</label>
+          <label class="opt"><input type="radio" name="q29" value="B"> B. Vitamin C</label>
+          <label class="opt"><input type="radio" name="q29" value="C"> C. Vitamin A</label>
+          <label class="opt"><input type="radio" name="q29" value="D"> D. Vitamin D</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Vitamin C dễ oxy hóa, giảm dần khi để lâu hoặc nấu.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q30">
+        <h3>30. Thực phẩm giàu vitamin K thường là?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q30" value="A"> A. Sữa, trứng</label>
+          <label class="opt"><input type="radio" name="q30" value="B"> B. Thịt đỏ</label>
+          <label class="opt"><input type="radio" name="q30" value="C"> C. Rau lá xanh</label>
+          <label class="opt"><input type="radio" name="q30" value="D"> D. Hoa quả</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Vitamin K1 nhiều trong rau xanh như cải bó xôi, bông cải.</div>
+      </div>
+
+      <!-- 31-50 -->
+      <div class="q" data-answer="A" id="q31">
+        <h3>31. Vitamin cần cho hệ thần kinh:?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q31" value="A"> A. B1 (thiamin)</label>
+          <label class="opt"><input type="radio" name="q31" value="B"> B. K</label>
+          <label class="opt"><input type="radio" name="q31" value="C"> C. A</label>
+          <label class="opt"><input type="radio" name="q31" value="D"> D. C</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Thiamin cần cho chuyển hóa năng lượng ở mô thần kinh; thiếu gây bệnh beri-beri.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q32">
+        <h3>32. Vitamin nào tham gia tổng hợp hormon steroid ở vỏ thượng thận?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q32" value="A"> A. A</label>
+          <label class="opt"><input type="radio" name="q32" value="B"> B. C</label>
+          <label class="opt"><input type="radio" name="q32" value="C"> C. D</label>
+          <label class="opt"><input type="radio" name="q32" value="D"> D. K</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Vitamin C tham gia vào chuỗi phản ứng oxy hóa trong tổng hợp steroid.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q33">
+        <h3>33. Vitamin D được hoạt hóa tại cơ quan nào thành dạng sinh học?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q33" value="A"> A. Ruột</label>
+          <label class="opt"><input type="radio" name="q33" value="B"> B. Gan</label>
+          <label class="opt"><input type="radio" name="q33" value="C"> C. Thận</label>
+          <label class="opt"><input type="radio" name="q33" value="D"> D. Da</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">D3 → 25-OH ở gan → 1,25-(OH)2-D (calcitriol) ở thận là dạng hoạt động.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q34">
+        <h3>34. Tại sao thiếu vitamin C gây chảy máu lợi?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q34" value="A"> A. Do giảm hấp thu sắt</label>
+          <label class="opt"><input type="radio" name="q34" value="B"> B. Do giảm tổng hợp collagen thành mạch</label>
+          <label class="opt"><input type="radio" name="q34" value="C"> C. Do rối loạn đông máu</label>
+          <label class="opt"><input type="radio" name="q34" value="D"> D. Do thiếu canxi</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Vitamin C quan trọng cho hydroxyl hóa proline/lysine; thiếu → thành mạch yếu, xuất huyết.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q35">
+        <h3>35. Vitamin nào hỗ trợ chức năng sinh sản nhờ bảo vệ màng tế bào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q35" value="A"> A. Vitamin E</label>
+          <label class="opt"><input type="radio" name="q35" value="B"> B. Vitamin K</label>
+          <label class="opt"><input type="radio" name="q35" value="C"> C. B1</label>
+          <label class="opt"><input type="radio" name="q35" value="D"> D. C</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Vitamin E bảo vệ màng tế bào sinh dục khỏi oxy hóa và duy trì chức năng sinh sản.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q36">
+        <h3>36. Người lớn thiếu vitamin D thường biểu hiện gì?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q36" value="A"> A. Quáng gà</label>
+          <label class="opt"><input type="radio" name="q36" value="B"> B. Nhuyễn xương (osteomalacia)</label>
+          <label class="opt"><input type="radio" name="q36" value="C"> C. Thiếu máu</label>
+          <label class="opt"><input type="radio" name="q36" value="D"> D. Tăng cholesterol</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Thiếu vitamin D làm giảm khoáng hóa xương, gây đau xương, yếu cơ và nhuyễn xương.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q37">
+        <h3>37. Trẻ thiếu vitamin A nặng dễ bị biến chứng mắt gì?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q37" value="A"> A. Khô giác mạc → mù lòa</label>
+          <label class="opt"><input type="radio" name="q37" value="B"> B. Viêm kết mạc</label>
+          <label class="opt"><input type="radio" name="q37" value="C"> C. Đục thủy tinh thể</label>
+          <label class="opt"><input type="radio" name="q37" value="D"> D. Cận thị</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Thiếu Vitamin A nặng gây xerophthalmia, keratomalacia và có thể dẫn tới mù.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q38">
+        <h3>38. Thiếu B6 có thể gây co giật do giảm chất dẫn truyền nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q38" value="A"> A. Dopamin</label>
+          <label class="opt"><input type="radio" name="q38" value="B"> B. Serotonin</label>
+          <label class="opt"><input type="radio" name="q38" value="C"> C. GABA</label>
+          <label class="opt"><input type="radio" name="q38" value="D"> D. Acetylcholine</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">PLP là cofactor cho glutamate decarboxylase tổng hợp GABA; thiếu → giảm GABA → dễ co giật.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q39">
+        <h3>39. Thiếu vitamin E ảnh hưởng gì lên hồng cầu?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q39" value="A"> A. Tan máu do màng hồng cầu bị oxy hóa</label>
+          <label class="opt"><input type="radio" name="q39" value="B"> B. Tăng đông máu</label>
+          <label class="opt"><input type="radio" name="q39" value="C"> C. Giảm bạch cầu</label>
+          <label class="opt"><input type="radio" name="q39" value="D"> D. Tăng cholesterol</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Thiếu E làm màng hồng cầu dễ bị oxy hóa → tan máu (hemolysis), đặc biệt ở trẻ sơ sinh.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q40">
+        <h3>40. Thiếu vitamin K nặng ở trẻ sơ sinh có thể gây?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q40" value="A"> A. Còi xương</label>
+          <label class="opt"><input type="radio" name="q40" value="B"> B. Xuất huyết nội sọ</label>
+          <label class="opt"><input type="radio" name="q40" value="C"> C. Viêm phổi</label>
+          <label class="opt"><input type="radio" name="q40" value="D"> D. Thiếu máu</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Thiếu K làm giảm hoạt động các yếu tố đông máu → nguy cơ xuất huyết nặng, bao gồm nội sọ.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q41">
+        <h3>41. Vitamin nào tham gia chuyển tryptophan thành niacin?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q41" value="A"> A. B1</label>
+          <label class="opt"><input type="radio" name="q41" value="B"> B. B2</label>
+          <label class="opt"><input type="radio" name="q41" value="C"> C. B6</label>
+          <label class="opt"><input type="radio" name="q41" value="D"> D. C</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Pyridoxal phosphate (B6) là cofactor cho các bước chuyển hóa từ tryptophan sang niacin.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q42">
+        <h3>42. Hội chứng Wernicke–Korsakoff do thiếu vitamin nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q42" value="A"> A. B1 (thiamin)</label>
+          <label class="opt"><input type="radio" name="q42" value="B"> B. B12</label>
+          <label class="opt"><input type="radio" name="q42" value="C"> C. C</label>
+          <label class="opt"><input type="radio" name="q42" value="D"> D. D</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Thiếu thiamin ở người nghiện rượu gây tổn thương não, rối loạn trí nhớ và vận động (Wernicke–Korsakoff).</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q43">
+        <h3>43. Vitamin B12 tự nhiên có nhiều trong nguồn nào?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q43" value="A"> A. Rau xanh</label>
+          <label class="opt"><input type="radio" name="q43" value="B"> B. Thực phẩm động vật</label>
+          <label class="opt"><input type="radio" name="q43" value="C"> C. Trái cây</label>
+          <label class="opt"><input type="radio" name="q43" value="D"> D. Ngũ cốc</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">B12 chỉ có trong nguồn động vật (thịt, nội tạng, trứng, sữa); người ăn chay dễ thiếu.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q44">
+        <h3>44. Mối quan hệ giữa vitamin C và E là gì?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q44" value="A"> A. Đối kháng</label>
+          <label class="opt"><input type="radio" name="q44" value="B"> B. Không liên quan</label>
+          <label class="opt"><input type="radio" name="q44" value="C"> C. Hiệp đồng chống oxy hóa</label>
+          <label class="opt"><input type="radio" name="q44" value="D"> D. Chuyển hóa riêng</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Vitamin C có thể tái tạo vitamin E dạng khử → hai vitamin phối hợp bảo vệ màng tế bào.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q45">
+        <h3>45. Vitamin nào là cofactor cho phản ứng carboxyl hóa trong tổng hợp acid béo?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q45" value="A"> A. Biotin (B7)</label>
+          <label class="opt"><input type="radio" name="q45" value="B"> B. B1</label>
+          <label class="opt"><input type="radio" name="q45" value="C"> C. B2</label>
+          <label class="opt"><input type="radio" name="q45" value="D"> D. B3</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">Biotin là cofactor cho acetyl-CoA carboxylase trong bước đầu tổng hợp acid béo.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q46">
+        <h3>46. Thiếu folate ở giai đoạn đầu thai kỳ có thể gây?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q46" value="A"> A. Thiếu canxi</label>
+          <label class="opt"><input type="radio" name="q46" value="B"> B. Dị tật ống thần kinh</label>
+          <label class="opt"><input type="radio" name="q46" value="C"> C. Tăng cân thai</label>
+          <label class="opt"><input type="radio" name="q46" value="D"> D. Thiếu máu tán huyết</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Folate cần cho tổng hợp DNA phôi; thiếu sớm dẫn đến dị tật ống thần kinh như spina bifida.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q47">
+        <h3>47. Vitamin nào giúp hấp thu calcium ở ruột non?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q47" value="A"> A. A</label>
+          <label class="opt"><input type="radio" name="q47" value="B"> B. C</label>
+          <label class="opt"><input type="radio" name="q47" value="C"> C. D</label>
+          <label class="opt"><input type="radio" name="q47" value="D"> D. E</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Calcitriol (1,25-(OH)2D) tăng tổng hợp protein gắn Ca ở ruột, tăng hấp thu Ca.</div>
+      </div>
+
+      <div class="q" data-answer="A" id="q48">
+        <h3>48. Người ăn chay lâu dài dễ thiếu vitamin nào nhất?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q48" value="A"> A. B12</label>
+          <label class="opt"><input type="radio" name="q48" value="B"> B. C</label>
+          <label class="opt"><input type="radio" name="q48" value="C"> C. K</label>
+          <label class="opt"><input type="radio" name="q48" value="D"> D. D</label>
+        </div>
+        <div class="answer">Đáp án: A</div>
+        <div class="explain">B12 chỉ có trong nguồn động vật; người ăn chay thuần nếu không bổ sung thì dễ thiếu.</div>
+      </div>
+
+      <div class="q" data-answer="B" id="q49">
+        <h3>49. Quá liều vitamin D gây hậu quả gì?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q49" value="A"> A. Loãng xương</label>
+          <label class="opt"><input type="radio" name="q49" value="B"> B. Tăng calci huyết và sỏi thận</label>
+          <label class="opt"><input type="radio" name="q49" value="C"> C. Thiếu máu</label>
+          <label class="opt"><input type="radio" name="q49" value="D"> D. Tăng đường huyết</label>
+        </div>
+        <div class="answer">Đáp án: B</div>
+        <div class="explain">Dư vitamin D làm tăng hấp thu Ca → tăng calci huyết, lắng đọng ở mô, sỏi thận.</div>
+      </div>
+
+      <div class="q" data-answer="C" id="q50">
+        <h3>50. Vitamin nào có vai trò chống oxy hóa và có thể giảm nguy cơ tim mạch?</h3>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q50" value="A"> A. K</label>
+          <label class="opt"><input type="radio" name="q50" value="B"> B. D</label>
+          <label class="opt"><input type="radio" name="q50" value="C"> C. E</label>
+          <label class="opt"><input type="radio" name="q50" value="D"> D. B1</label>
+        </div>
+        <div class="answer">Đáp án: C</div>
+        <div class="explain">Vitamin E là chất chống oxy hóa lipid, giúp ngăn oxy hóa LDL — một trong những yếu tố liên quan đến xơ vữa.</div>
+      </div>
+
+      <!-- controls bottom -->
+      <div class="controls" style="margin-top:20px;text-align:center">
+        <button id="checkBottom" type="button">Nộp bài (Chấm điểm)</button>
+        <button id="resetBottom" type="button" class="secondary">Làm lại</button>
+      </div>
+    </form>
+
+    <div id="resultBox" style="display:none" class="card"></div>
+
+  </div>
+
+  <footer>File chạy offline — lưu và mở bằng trình duyệt. Bạn có thể upload file này lên GitHub Pages hoặc Netlify để chia sẻ.</footer>
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('quizForm');
+  const checkTop = document.getElementById('checkTop');
+  const checkBottom = document.getElementById('checkBottom');
+  const resetTop = document.getElementById('resetTop');
+  const resetBottom = document.getElementById('resetBottom');
+  const resultBox = document.getElementById('resultBox');
+  const qs = Array.from(document.querySelectorAll('.q'));
+
+  function grade(){
+    let correct = 0;
+    qs.forEach(q=>{
+      const ans = q.getAttribute('data-answer');
+      const chosen = q.querySelector('input[type="radio"]:checked');
+      const explain = q.querySelector('.explain');
+      const answerLine = q.querySelector('.answer');
+      // show answer and explanation
+      if(answerLine) answerLine.style.display = 'block';
+      if(explain) explain.style.display = 'block';
+      // reset classes first
+      q.classList.remove('correct','incorrect');
+      q.style.borderLeft = '6px solid transparent';
+      if(chosen){
+        if(chosen.value === ans){
+          correct++;
+          q.style.borderLeft = '6px solid var(--ok-border)';
+        } else {
+          q.style.borderLeft = '6px solid var(--bad-border)';
+        }
+      } else {
+        q.style.borderLeft = '6px solid var(--muted)';
+      }
+    });
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<h3>Bạn làm đúng ${correct}/${qs.length} câu.</h3>`;
+    // scroll to bottom so user sees result and explanations
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+
+  function resetQuiz(){
+    form.reset();
+    qs.forEach(q=>{
+      q.style.borderLeft = '1px solid transparent';
+      const explain = q.querySelector('.explain');
+      const answerLine = q.querySelector('.answer');
+      if(explain) explain.style.display = 'none';
+      if(answerLine) answerLine.style.display = 'none';
+    });
+    resultBox.style.display = 'none';
+    resultBox.innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Bind all check buttons
+  [checkTop, checkBottom].forEach(btn=>{
+    if(btn) btn.addEventListener('click', grade);
+  });
+  // Bind all reset buttons
+  [resetTop, resetBottom].forEach(btn=>{
+    if(btn) btn.addEventListener('click', resetQuiz);
+  });
+
+  // Accessibility: allow Enter on form to not submit page; intercept submit
+  form.addEventListener('submit', function(e){ e.preventDefault(); grade(); });
+
+})();
+</script>
+</body>
+</html>
